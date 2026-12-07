@@ -1,48 +1,38 @@
-# **Poll Service – Spring Boot Microservice** 
+# **User Service – Spring Boot Microservice** 
 
-A RESTful backend microservice built with **Java, Spring Boot, and H2 Database** , responsible for managing multiple-choice poll questions, storing user responses, and generating statistics based on submitted answers. 
+A RESTful backend microservice built with **Java, Spring Boot, and H2 Database** , responsible for managing company customers and their personal information within the Poll System. 
 
-The Poll Service communicates with the User Service through REST APIs to validate registered users before accepting their answers. 
+The User Service provides CRUD operations for customer management and communicates with other microservices through REST APIs. 
 
 # **Features** 
 
-# **Poll Questions Management (CRUD)** 
+- **Create User:** Register new company customers. 
 
-- Create multiple-choice poll questions with four answer options. 
+- **Get User:** Retrieve customer information by ID. 
 
-- Retrieve a specific question by ID. 
+- **Get All Users:** Retrieve all registered customers. 
 
-- Retrieve all available questions. 
+- **Update User:** Modify existing customer information. 
 
-- Update existing questions. 
+- **Delete User:** Remove a customer from the system. 
 
-- Delete poll questions and their associated answers. 
+- **User Validation:** Verify that a user is registered before allowing them to submit poll answers. 
 
-# **User Answers Management** 
+- **Data Management:** Store customer information, including: 
 
-- Submit answers to poll questions. 
+   - Unique user ID 
 
-- Validate user registration through the User Service. 
+   - First name 
 
-- Store each user's selected answer. 
+   - Last name 
 
-- Support users who answer only some of the available questions. 
+   - Email 
 
-- Support questions with no submitted answers. 
+   - Age 
 
-- Delete user answers when the associated user is deleted. 
+   - Address 
 
-# **Statistics & Reporting** 
-
-- **Question Statistics:** Get the number of users who selected each answer option. 
-
-- **Total Responses:** Get the total number of users who answered a specific question. 
-
-- **User Answers:** Retrieve all questions answered by a specific user and their selected answers. 
-
-- **User Response Count:** Get the total number of questions answered by a specific user. 
-
-- **All Questions Statistics:** Retrieve all questions along with the number of users who selected each answer option. 
+   - Joining date 
 
 # **Technologies** 
 
@@ -58,27 +48,21 @@ The Poll Service communicates with the User Service through REST APIs to validat
 
 - Maven 
 
-- OpenFeign / REST Client (for communication with User Service, if implemented) 
-
 # **Architecture & Best Practices** 
 
 - MVC architecture (Controller, Service, Repository). 
 
-- Microservices architecture. 
-
-- RESTful API communication between services. 
+- RESTful API design. 
 
 - DTOs for request and response handling. 
 
-- Repository pattern for database operations. 
+- Separation of responsibilities. 
 
 - Exception handling and input validation. 
-
-- SQL foreign key constraints and data integrity. 
 
 - Independent H2 database. 
 
 # **Project Goal** 
 
-To provide a poll management service that collects customer feedback, stores user responses, and generates meaningful statistics to help the company analyze customer preferences. 
+To provide a centralized service for managing company customers and exposing user-related APIs to other microservices in the Poll System. 
 
